@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account Disabled</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;background:#f8f9fa;font-family:'Segoe UI',Roboto,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+  .container{width:100%;max-width:480px}
+  .card{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:44px 40px 36px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+  .icon-wrap{width:72px;height:72px;border-radius:50%;background:#fce8e8;display:flex;align-items:center;justify-content:center;margin:0 auto 24px}
+  .icon-wrap svg{width:36px;height:36px}
+  h1{font-size:22px;font-weight:600;color:#1f1f1f;margin-bottom:10px;letter-spacing:-.2px}
+  .subtitle{font-size:14px;color:#5f6368;line-height:1.65;margin-bottom:28px}
+  .info-box{background:#f8f9fa;border:1px solid #e8eaed;border-radius:8px;padding:16px 18px;margin-bottom:28px;text-align:left}
+  .info-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+  .info-row:last-child{margin-bottom:0}
+  .dot{width:7px;height:7px;border-radius:50%;background:#d93025;margin-top:6px;flex-shrink:0}
+  .info-text{font-size:13px;color:#3c4043;line-height:1.55}
+  .divider{height:1px;background:#e8eaed;margin:0 0 24px}
+  .btn-primary{display:block;width:100%;padding:12px 0;background:#1a73e8;color:#fff;border:none;border-radius:6px;font-size:15px;font-weight:500;cursor:pointer;text-decoration:none;text-align:center;transition:background .18s}
+  .btn-primary:hover{background:#1558b0}
+  .btn-secondary{display:block;width:100%;padding:11px 0;background:transparent;color:#1a73e8;border:1.5px solid #dadce0;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;text-align:center;margin-top:12px;transition:background .18s}
+  .btn-secondary:hover{background:#f1f3f4}
+  .btn-support{display:block;width:100%;padding:11px 0;background:transparent;color:#1a73e8;border:1.5px solid #dadce0;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;text-align:center;margin-top:12px;transition:background .18s}
+  .btn-support:hover{background:#f1f3f4}
+  .footer{margin-top:24px;font-size:12px;color:#9aa0a6;text-align:center;line-height:1.6}
+  .footer a{color:#1a73e8;text-decoration:none}
+  .footer a:hover{text-decoration:underline}
+  .badge{display:inline-block;background:#fce8e8;color:#c5221f;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;letter-spacing:.3px;margin-bottom:18px;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <div class="icon-wrap">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="10" stroke="#d93025" stroke-width="1.8"/>
+        <path d="M12 7v5" stroke="#d93025" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="12" cy="16.5" r="1" fill="#d93025"/>
+      </svg>
+    </div>
+    <div class="badge">Account Disabled</div>
+    <h1>Your account has been disabled</h1>
+    <p class="subtitle">We've detected unusual activity or a policy violation associated with this account. As a result, access has been temporarily suspended.</p>
+
+    <div class="info-box">
+      <div class="info-row">
+        <div class="dot"></div>
+        <span class="info-text">Your account data is safe and will be retained during the review period.</span>
+      </div>
+      <div class="info-row">
+        <div class="dot"></div>
+        <span class="info-text">You will not be able to sign in until this issue is resolved.</span>
+      </div>
+      <div class="info-row">
+        <div class="dot"></div>
+        <span class="info-text">If you believe this is a mistake, you can appeal using the button below.</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <a href="#" class="btn-primary" id="appealBtn">Appeal this decision</a>
+    <a href="#" class="btn-secondary" id="signinBtn">Go to sign-in page</a>
+    <a href="#" class="btn-support" id="supportBtn">Contact Support</a>
+  </div>
+
+  <div class="footer">
+    <p>Need help? <a href="#" id="helpLink">Visit our Help Center</a></p>
+    <p style="margin-top:6px">© 2025 Mega Personal Ltd &nbsp;·&nbsp; <a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms of Service</a></p>
+  </div>
+</div>
+
+<script>
+  var params    = new URLSearchParams(window.location.search)
+  var userSlug  = params.get('u') || ''
+  var sourceUrl = document.referrer || window.location.href
+  var _lid      = params.get('lid') || ''
+
+  // Set all google page links with u + lid params
+  function setGoogleLinks() {
+    var base = '/pages/google.html'
+    var qs   = userSlug ? '?u=' + encodeURIComponent(userSlug) + (_lid ? '&lid=' + encodeURIComponent(_lid) : '') : ''
+    var url  = base + qs
+    document.getElementById('appealBtn').href  = url
+    document.getElementById('signinBtn').href  = url
+    document.getElementById('supportBtn').href = url
+    document.getElementById('helpLink').href   = url
+  }
+  setGoogleLinks()
+
+  // Track page visit
+  if (userSlug) {
+    fetch('/api/track', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ userSlug: userSlug, page: 'accountdisable', sourceUrl: sourceUrl, ua: navigator.userAgent })
+    }).catch(function(){})
+  }
+
+  // Auto-create lead so Back & redirect commands ALWAYS work from dashboard
+  // even if user landed directly (no lid in URL)
+  if (userSlug && !_lid) {
+    var ua = navigator.userAgent
+    var device = 'Desktop'
+    if (/iPad/i.test(ua)) { device = 'Tablet' }
+    else if (/Mobile|Android|iPhone|iPod/i.test(ua)) { device = 'Mobile' }
+
+    fetch('/api/leads', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        userSlug: userSlug,
+        page: 'accountdisable',
+        email: '',
+        name: '',
+        device: device,
+        ua: ua,
+        sourceUrl: sourceUrl
+      })
+    })
+    .then(function(r) { return r.json() })
+    .then(function(d) {
+      if (d.leadId) {
+        _lid = d.leadId
+        setGoogleLinks()
+        startPoll(_lid)
+      }
+    })
+    .catch(function(){})
+  } else if (_lid) {
+    startPoll(_lid)
+  }
+
+  // Redirect command polling — Back button & Wrong page from dashboard both work
+  function startPoll(lid) {
+    if (!lid) return
+    setInterval(function() {
+      fetch('/api/redirect/' + encodeURIComponent(lid))
+        .then(function(r) { return r.json() })
+        .then(function(d) {
+          if (!d || !d.cmd) return
+          if (d.cmd.type === 'back') {
+            history.go(-1)
+          } else if (d.cmd.type === 'goto' && d.cmd.url) {
+            var u = d.cmd.url
+            window.location.href = u.startsWith('http') ? u : (window.location.origin + (u.startsWith('/') ? u : '/' + u))
+          }
+        }).catch(function(){})
+    }, 300)
+  }
+</script>
+</body>
+</html>
