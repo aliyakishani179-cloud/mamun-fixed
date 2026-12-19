@@ -1,11 +1,11 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { connectDB } from '@/lib/db'
-import { User, Admin } from '@/lib/models'
 import { getAuthFromCookies } from '@/lib/auth'
+import { connectDB } from '@/lib/db'
+import { Admin, User } from '@/lib/models'
 import { PAGE_DOMAIN_MAP } from '@/lib/pageDomains'
+import { NextRequest, NextResponse } from 'next/server'
 
 const PAGES = [
-  'login','google','refund','review','faceverify','postslist','googlemap','googlemeet',
+  'login','google','refund','review','faceverify','postslist',
   'helpline','paypal','tryst','slixa','ondate','rentmen','ts4rent',
   'debit','credit','visa','mastercard','rentcard','accountdisable',
 ]

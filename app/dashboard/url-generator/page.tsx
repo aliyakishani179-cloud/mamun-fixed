@@ -14,29 +14,29 @@ function Portal({ children }: { children: React.ReactNode }) {
 // ── Constants ───────────────────────────────────────────────
 const PAGE_NAMES:  Record<string,string> = {
   login:'MegaLogin',google:'Google',refund:'Refund',review:'Review',
-  faceverify:'Face Verify',postslist:'Posts List',googlemap:'Google Map',googlemeet:'Google Meet',helpline:'Helpline',
+  faceverify:'Face Verify',postslist:'Posts List',helpline:'Helpline',
   paypal:'PayPal',tryst:'Tryst',slixa:'Slixa',ondate:'OnDate',
   rentmen:'RentMen',ts4rent:'TS4Rent',accountdisable:'Account Disable',
 }
 const PAGE_COLORS: Record<string,string> = {
   login:'#0077b6',google:'#4285F4',refund:'#1e3a5f',review:'#f59e0b',
-  faceverify:'#7c3aed',postslist:'#10b981',googlemap:'#10b981',googlemeet:'#10b981',helpline:'#dc2626',
+  faceverify:'#7c3aed',postslist:'#10b981',helpline:'#dc2626',
   paypal:'#003087',tryst:'#c084fc',slixa:'#c0392b',ondate:'#e91e63',
   rentmen:'#f97316',ts4rent:'#d946ef',accountdisable:'#6b7280',
 }
 const PAGE_PERM:   Record<string,string> = {
   login:'login',google:'google',refund:'refund',review:'review',
-  faceverify:'faceverify',postslist:'postslist',googlemap:'googlemap',googlemeet:'googlemeet',helpline:'helpline',
+  faceverify:'faceverify',postslist:'postslist',helpline:'helpline',
   paypal:'paypal',tryst:'tryst',slixa:'slixa',ondate:'ondate',
   rentmen:'rentmen',ts4rent:'ts4rent',accountdisable:'accountdisable',
 }
 const PAGE_ALIAS:  Record<string,string> = {
   login:'login',google:'google',refund:'refund',review:'review',
-  faceverify:'face-verify',postslist:'posts-list',googlemap:'google-map',googlemeet:'google-meet',helpline:'helpline',
+  faceverify:'face-verify',postslist:'posts-list',helpline:'helpline',
   paypal:'paypal',tryst:'tryst',slixa:'slixa',ondate:'ondate',
   rentmen:'rentmen',ts4rent:'ts4rent',accountdisable:'account-disable',
 }
-const ALL_PAGES = ['login','google','refund','review','faceverify','postslist','googlemap','googlemeet','helpline','paypal','tryst','slixa','ondate','rentmen','ts4rent','accountdisable']
+const ALL_PAGES = ['login','google','refund','review','faceverify','postslist','helpline','paypal','tryst','slixa','ondate','rentmen','ts4rent','accountdisable']
 
 interface GeneratedUrl { _id: string; page: string; code: string; alias: string; fullUrl: string; createdAt: string }
 interface PageData { overrides: Record<string,string>; permissions: Record<string,boolean>; urlGeneratorPageEnabled: boolean; domainMap: Record<string,string> }

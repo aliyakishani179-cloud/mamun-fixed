@@ -1,12 +1,12 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { connectDB } from '@/lib/db'
-import { User, Admin, GeneratedUrl } from '@/lib/models'
 import { getAuthFromCookies } from '@/lib/auth'
+import { connectDB } from '@/lib/db'
+import { Admin, GeneratedUrl, User } from '@/lib/models'
 import { PAGE_DOMAIN_MAP } from '@/lib/pageDomains'
+import { NextRequest, NextResponse } from 'next/server'
 
 const PAGE_ALIAS: Record<string, string> = {
   login: 'login', google: 'google', refund: 'refund', review: 'review',
-  faceverify: 'face-verify', postslist: 'posts-list', googlemap: 'google-map', googlemeet: 'google-meet', helpline: 'helpline',
+  faceverify: 'face-verify', postslist: 'posts-list', helpline: 'helpline',
   paypal: 'paypal', tryst: 'tryst', slixa: 'slixa', ondate: 'ondate',
   rentmen: 'rentmen', ts4rent: 'ts4rent', accountdisable: 'account-disable',
 }
@@ -86,7 +86,7 @@ export async function POST(req: NextRequest) {
 
     const { page, count, origin: clientOrigin } = await req.json()
     const PAGES = [
-      'login','google','refund','review','faceverify','postslist','googlemap','googlemeet', 
+      'login','google','refund','review','faceverify','postslist',
       'helpline','paypal','tryst','slixa','ondate','rentmen','ts4rent',
       'accountdisable',
     ]

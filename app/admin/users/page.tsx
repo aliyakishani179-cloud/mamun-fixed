@@ -16,8 +16,6 @@ const ALL_PAGES = [
   { key: 'review',         label: 'Review',          color: '#f59e0b' },
   { key: 'faceverify',     label: 'Face Verify',     color: '#7c3aed' },
   { key: 'postslist',      label: 'Posts List',      color: '#10b981' },
-  { key: 'googlemap',      label: 'Google Map',      color: '#10b981' },
-  { key: 'googlemeet',     label: 'Google Meet',     color: '#10b981' },
   { key: 'helpline',       label: 'Helpline',        color: '#dc2626' },
   { key: 'paypal',         label: 'PayPal',          color: '#003087' },
   { key: 'tryst',          label: 'Tryst',           color: '#c084fc' },

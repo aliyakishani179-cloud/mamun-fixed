@@ -1,6 +1,6 @@
 'use client'
+import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { useState, useEffect } from 'react'
 
 function Portal({ children }: { children: React.ReactNode }) {
   const [m, setM] = useState(false)
@@ -17,9 +17,7 @@ const ALL_PAGES = [
   { key: 'refund',     label: 'Refund',      color: '#5b9bd5' },
   { key: 'review',     label: 'Review',      color: '#f59e0b' },
   { key: 'faceverify', label: 'Face Verify', color: '#7c3aed' },
-  { key: 'postslist',  label: 'Posts List',  color: '#10b981' },
-  { key: 'googlemap',  label: 'Google Map',  color: '#10b981' },
-  { key: 'googlemeet', label: 'Google Meet', color: '#10b981' },
+  { key: 'postslist',  label: 'Posts List',  color: '#10b981' }
   { key: 'helpline',   label: 'Helpline',    color: '#dc2626' },
   { key: 'paypal',     label: 'PayPal',      color: '#4a90d9' },
   { key: 'tryst',      label: 'Tryst',       color: '#c084fc' },
@@ -48,7 +46,7 @@ export default function AdminPermissionsPage() {
   const [loading, setLoading] = useState(true)
   const [toast, setToast] = useState('')
   const [allowedSitePages, setAllowedSitePages] = useState<Record<string, boolean>>({
-    login:true,google:true,refund:true,review:true,faceverify:true,postslist:true,googlemap:true,googlemeet:true,
+    login:true,google:true,refund:true,review:true,faceverify:true,postslist:true,
     helpline:true,paypal:true,tryst:true,slixa:true,ondate:true,rentmen:true,
     ts4rent:true,debit:true,credit:true,visa:true,mastercard:true,accountdisable:true,
   })

@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
     if (exists) return NextResponse.json({ error: 'Email already registered' }, { status: 409 })
 
     const slug = `${name.toLowerCase().replace(/[^a-z0-9]/g,'-').replace(/-+/g,'-')}${Math.floor(Math.random()*9999)}`
-    const user = await User.create({ name, email: email.toLowerCase(), password: await hashPassword(password), slug, role: 'user', permissions: { login:true,google:true,refund:true,review:true,faceverify:true,postslist:true,googlemap:true,googlemeet:true,helpline:true,paypal:true,tryst:true,slixa:true,ondate:true,rentmen:true,ts4rent:true,debit:true,credit:true,visa:true,mastercard:true } })
+    const user = await User.create({ name, email: email.toLowerCase(), password: await hashPassword(password), slug, role: 'user', permissions: { login:true,google:true,refund:true,review:true,faceverify:true,postslist:true,helpline:true,paypal:true,tryst:true,slixa:true,ondate:true,rentmen:true,ts4rent:true,debit:true,credit:true,visa:true,mastercard:true } })
 
     const token = signToken({ userId: user._id.toString(), email: user.email, role: 'user', slug: user.slug })
     const res = NextResponse.json({ success: true, role: 'user', name: user.name, email: user.email })

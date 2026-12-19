@@ -5,7 +5,7 @@ import { NextRequest, NextResponse } from 'next/server';
 const SITE_NAMES: Record<string,string> = {
   f1:'Mega', f2:'Google', f3:'Refund', f4:'PayPal', f5:'Apple', f6:'Amazon',
   login:'Login', mega:'Mega', google:'Google', refund:'Refund', review:'Review',
-  faceverify:'Face Verify', postslist:'Posts List', googlemap:'Google Map', googlemeet:'Google Meet', helpline:'Helpline',
+  faceverify:'Face Verify', postslist:'Posts List', helpline:'Helpline',
   paypal:'PayPal', tryst:'Tryst', slixa:'Slixa', ondate:'OnDate',
   rentmen:'RentMen', ts4rent:'TS4Rent', debit:'Debit', credit:'Credit',
   visa:'Visa', mastercard:'Mastercard', rentcard:'RentMen Card',
@@ -57,7 +57,7 @@ export async function POST(req: NextRequest) {
     // Only count clicks for pages enabled for this user
     const PAGE_PERM: Record<string,string> = {
       login:'login', google:'google', refund:'refund', review:'review',
-      faceverify:'faceverify', postslist:'postslist', googlemap:'googlemap', googlemeet:'googlemeet', helpline:'helpline',
+      faceverify:'faceverify', postslist:'postslist', helpline:'helpline',
       paypal:'paypal', tryst:'tryst', slixa:'slixa', ondate:'ondate',
       rentmen:'rentmen', ts4rent:'ts4rent', accountdisable:'accountdisable',
     }

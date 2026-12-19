@@ -1,6 +1,6 @@
 'use client'
-import { useEffect } from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 
 export default function Error({ error, reset }: { error: Error; reset: () => void }) {
   const router = useRouter()
@@ -30,3 +30,6 @@ export default function Error({ error, reset }: { error: Error; reset: () => voi
     </div>
   )
 }
+
+
+

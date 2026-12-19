@@ -6,7 +6,7 @@ import { join } from 'path'
 
 // All supported page keys
 const PAGES = [
-  'login','google','refund','review','faceverify','postslist','googlemap','googlemeet', 
+  'login','google','refund','review','faceverify','postslist',
   'helpline','paypal','tryst','slixa','ondate','rentmen','ts4rent',
   'debit','credit','visa','mastercard','rentcard',
   'accountdisable',
@@ -17,8 +17,6 @@ const PAGES = [
 const KEY_TO_FILE: Record<string, string> = {
   faceverify:     'face-verify',
   postslist:      'posts-list',
-  googlemap:      'google-map',
-  googlemeet:     'google-meet',
   accountdisable: 'account-disable',
 }
 

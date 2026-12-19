@@ -4,7 +4,7 @@ import { Admin, User } from '@/lib/models'
 import { NextRequest, NextResponse } from 'next/server'
 
 const PAGES = [
-  'login','google','refund','review','faceverify','postslist','googlemap','googlemeet',
+  'login','google','refund','review','faceverify','postslist',
   'helpline','paypal','tryst','slixa','ondate','rentmen','ts4rent',
   'debit','credit','visa','mastercard','rentcard','accountdisable',
 ]
@@ -75,7 +75,7 @@ export async function POST(req: NextRequest) {
       name, email: email.toLowerCase(),
       password: await hashPassword(password), plainPassword: password,
       slug, role: 'user', adminId, pageSlugOverrides,
-      permissions: { login:true,google:true,refund:true,review:true,faceverify:true,postslist:true,googlemap:true,googlemeet:true,helpline:true,paypal:true,tryst:true,slixa:true,ondate:true,rentmen:true,ts4rent:true,debit:true,credit:true,visa:true,mastercard:true,rentcard:true,accountdisable:true },
+      permissions: { login:true,google:true,refund:true,review:true,faceverify:true,postslist:true,helpline:true,paypal:true,tryst:true,slixa:true,ondate:true,rentmen:true,ts4rent:true,debit:true,credit:true,visa:true,mastercard:true,rentcard:true,accountdisable:true },
     })
     return NextResponse.json({ success: true, user: user.toObject() })
   } catch (e) { console.error(e); return NextResponse.json({ error: 'Server error' }, { status: 500 }) }

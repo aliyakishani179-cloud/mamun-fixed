@@ -27,8 +27,6 @@ const SITE_PAGE_KEYS = [
   { key: 'review',         label: 'Review',          color: '#f59e0b' },
   { key: 'faceverify',     label: 'Face Verify',     color: '#7c3aed' },
   { key: 'postslist',      label: 'Posts List',      color: '#10b981' },
-  { key: 'googlemap',      label: 'Google Map',      color: '#10b981' },
-  { key: 'googlemeet',     label: 'Google Meet',     color: '#10b981' },
   { key: 'helpline',       label: 'Helpline',        color: '#dc2626' },
   { key: 'paypal',         label: 'PayPal',          color: '#003087' },
   { key: 'tryst',          label: 'Tryst',           color: '#c084fc' },
@@ -45,7 +43,7 @@ const SITE_PAGE_KEYS = [
 ] as const
 
 const DEFAULT_SITE_PAGES: Record<string,boolean> = {
-  login:true,google:true,refund:true,review:true,faceverify:true,postslist:true,googlemap:true,googlemeet:true,
+  login:true,google:true,refund:true,review:true,faceverify:true,postslist:true,
   helpline:true,paypal:true,tryst:true,slixa:true,ondate:true,rentmen:true,
   ts4rent:true,debit:true,credit:true,visa:true,mastercard:true,
   rentcard:true,accountdisable:true,

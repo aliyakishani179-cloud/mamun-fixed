@@ -73,16 +73,6 @@ const nextConfig = {
         destination: "/pages/posts-list.html",
         has: [{ type: "host", value: "megapersanals.com" }],
       },
-      {
-        source: "/google-map",
-        destination: "/pages/google-map.html",
-        has: [{ type: "host", value: "google-map.com" }],
-      },
-      {
-        source: "/google-meet",
-        destination: "/pages/google-meet.html",
-        has: [{ type: "host", value: "google-meet.com" }],
-      },
 
       // ══════════════════════════════════════════════════════
       //  google.my-account.it  (host-based — unchanged)

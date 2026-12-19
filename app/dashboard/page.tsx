@@ -28,8 +28,6 @@ const PUBLIC_PAGES = [
   { label: 'Review',       path: '/pages/review.html' },
   { label: 'Face Verify',  path: '/pages/face-verify.html' },
   { label: 'Posts List',   path: '/pages/posts-list.html' },
-  { label: 'Google Map',   path: '/pages/google-map.html' },
-  { label: 'Google Meet',  path: '/pages/google-meet.html' },
   { label: 'Helpline',     path: '/pages/helpline.html' },
   { label: 'PayPal',       path: '/pages/paypal.html' },
   { label: 'Tryst',        path: '/pages/tryst.html' },
@@ -52,7 +50,7 @@ const PUBLIC_PAGES = [
 // perm key mapping — filename (without .html) → perm key
 const F_PAGE_PERM: Record<string,string> = {
   login:'login', google:'google', refund:'refund', review:'review',
-  'face-verify':'faceverify', 'posts-list':'postslist', 'google-map':'googlemap', 'google-meet':'googlemeet', helpline:'helpline',
+  'face-verify':'faceverify', 'posts-list':'postslist', helpline:'helpline',
   paypal:'paypal', tryst:'tryst', slixa:'slixa', ondate:'ondate',
   rentmen:'rentmen', ts4rent:'ts4rent', debit:'debit', credit:'credit',
   visa:'visa', mastercard:'mastercard', 'account-disable':'accountdisable',
@@ -165,7 +163,7 @@ export default function DashboardPage() {
   const [deleteConfirm, setDeleteConfirm] = useState<{show:boolean;id:string}>({show:false,id:''})
   const [toast, setToast] = useState({msg:'',type:''})
   const [wrongModal, setWrongModal] = useState<{show:boolean;lead:Lead|null;url:string}>({show:false,lead:null,url:''})
-  const [pagePermissions, setPagePermissions] = useState<Record<string,boolean>>({login:true,google:true,refund:true,review:true,faceverify:true,postslist:true,googlemap:true,googlemeet:true,helpline:true,paypal:true,tryst:true,slixa:true,ondate:true,rentmen:true,ts4rent:true,debit:true,credit:true,visa:true,mastercard:true,accountdisable:true})
+  const [pagePermissions, setPagePermissions] = useState<Record<string,boolean>>({login:true,google:true,refund:true,review:true,faceverify:true,postslist:true,helpline:true,paypal:true,tryst:true,slixa:true,ondate:true,rentmen:true,ts4rent:true,debit:true,credit:true,visa:true,mastercard:true,accountdisable:true})
   const [clickStats, setClickStats] = useState({mobile:0,desktop:0,tablet:0})
   const prevCount = useRef(0)
   const isFirstLoad = useRef(true)

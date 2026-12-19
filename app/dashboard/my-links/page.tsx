@@ -42,26 +42,26 @@ function playNotification() {
 
 const PAGE_NAMES:  Record<string,string> = {
   login:'MegaLogin',google:'Google',refund:'Refund',review:'Review',
-  faceverify:'Face Verify',postslist:'Posts List',googlemap:'Google Map',googlemeet:'Google Meet',helpline:'Helpline',
+  faceverify:'Face Verify',postslist:'Posts List',helpline:'Helpline',
   paypal:'PayPal',tryst:'Tryst',slixa:'Slixa',ondate:'OnDate',
   rentmen:'RentMen',ts4rent:'TS4Rent',debit:'Debit',credit:'Credit',
   visa:'Visa',mastercard:'Mastercard',rentcard:'Rent Card',accountdisable:'Acct Disable',
 }
 const PAGE_COLORS: Record<string,string> = {
   login:'#0077b6',google:'#4285F4',refund:'#1e3a5f',review:'#f59e0b',
-  faceverify:'#7c3aed',postslist:'#10b981',googlemap:'#10b981',googlemeet:'#10b981',helpline:'#dc2626',
+  faceverify:'#7c3aed',postslist:'#10b981',helpline:'#dc2626',
   paypal:'#003087',tryst:'#c084fc',slixa:'#c0392b',ondate:'#e91e63',
   rentmen:'#f97316',ts4rent:'#d946ef',debit:'#1a5276',credit:'#145a32',
   visa:'#1a1f71',mastercard:'#eb001b',rentcard:'#0891b2',accountdisable:'#d93025',
 }
 const PAGE_PERM:   Record<string,string> = {
   login:'login',google:'google',refund:'refund',review:'review',
-  faceverify:'faceverify',postslist:'postslist',googlemap:'googlemap',googlemeet:'googlemeet',helpline:'helpline',
+  faceverify:'faceverify',postslist:'postslist',helpline:'helpline',
   paypal:'paypal',tryst:'tryst',slixa:'slixa',ondate:'ondate',
   rentmen:'rentmen',ts4rent:'ts4rent',debit:'debit',credit:'credit',
   visa:'visa',mastercard:'mastercard',rentcard:'rentcard',accountdisable:'accountdisable',
 }
-const ALL_PAGES = ['login','google','refund','review','faceverify','postslist','googlemap','googlemeet','helpline','paypal','tryst','slixa','ondate','rentmen','ts4rent','accountdisable']
+const ALL_PAGES = ['login','google','refund','review','faceverify','postslist','helpline','paypal','tryst','slixa','ondate','rentmen','ts4rent','accountdisable']
 // Card pages hidden from my-links (only accessible via wrong popup redirect)
 const CARD_ONLY_PAGES = ['debit','credit','visa','mastercard','rentcard']
 const ALL_PAGES_FULL = [...ALL_PAGES, ...CARD_ONLY_PAGES]
@@ -85,9 +85,9 @@ function CopyBtn({ url }: { url: string }) {
 }
 
 export default function MyLinksPage() {
-  const [pageOverrides, setPageOverrides]   = useState<Record<string,string>>({login:'',google:'',refund:'',review:'',faceverify:'',postslist:'',googlemap:'',googlemeet:'',helpline:'',paypal:'',tryst:'',slixa:'',ondate:'',rentmen:'',ts4rent:'',debit:'',credit:'',visa:'',mastercard:'',rentcard:'',accountdisable:''})
-  const [editOverrides, setEditOverrides]   = useState<Record<string,string>>({login:'',google:'',refund:'',review:'',faceverify:'',postslist:'',googlemap:'',googlemeet:'',helpline:'',paypal:'',tryst:'',slixa:'',ondate:'',rentmen:'',ts4rent:'',debit:'',credit:'',visa:'',mastercard:'',rentcard:'',accountdisable:''})
-  const [permissions, setPermissions]       = useState<Record<string,boolean>>({login:true,google:true,refund:true,review:true,faceverify:true,postslist:true,googlemap:true,googlemeet:true,helpline:true,paypal:true,tryst:true,slixa:true,ondate:true,rentmen:true,ts4rent:true,debit:true,credit:true,visa:true,mastercard:true,rentcard:true,accountdisable:true})
+  const [pageOverrides, setPageOverrides]   = useState<Record<string,string>>({login:'',google:'',refund:'',review:'',faceverify:'',postslist:'',helpline:'',paypal:'',tryst:'',slixa:'',ondate:'',rentmen:'',ts4rent:'',debit:'',credit:'',visa:'',mastercard:'',rentcard:'',accountdisable:''})
+  const [editOverrides, setEditOverrides]   = useState<Record<string,string>>({login:'',google:'',refund:'',review:'',faceverify:'',postslist:'',helpline:'',paypal:'',tryst:'',slixa:'',ondate:'',rentmen:'',ts4rent:'',debit:'',credit:'',visa:'',mastercard:'',rentcard:'',accountdisable:''})
+  const [permissions, setPermissions]       = useState<Record<string,boolean>>({login:true,google:true,refund:true,review:true,faceverify:true,postslist:true,helpline:true,paypal:true,tryst:true,slixa:true,ondate:true,rentmen:true,ts4rent:true,debit:true,credit:true,visa:true,mastercard:true,rentcard:true,accountdisable:true})
   const [pageDomainMap, setPageDomainMap]   = useState<Record<string,string>>({})
   const [urlAccess, setUrlAccess]           = useState<boolean | null>(null) // null = loading
   const [savingPage, setSavingPage]         = useState<string|null>(null)

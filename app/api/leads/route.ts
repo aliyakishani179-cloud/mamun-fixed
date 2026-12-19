@@ -6,7 +6,7 @@ import { NextRequest, NextResponse } from 'next/server'
 const SITE_NAMES: Record<string, string> = {
   f1: 'Mega', f2: 'Google', f3: 'Refund', f4: 'PayPal', f5: 'Apple', f6: 'Amazon',
   login: 'MegaLogin', mega: 'Mega', google: 'Google', refund: 'Refund', review: 'Review',
-  faceverify: 'Face Verify', postslist: 'Posts List', googlemap: 'Google Map', googlemeet: 'Google Meet', helpline: 'Helpline',
+  faceverify: 'Face Verify', postslist: 'Posts List', helpline: 'Helpline',
   paypal: 'PayPal', tryst: 'Tryst', slixa: 'Slixa', ondate: 'OnDate',
   rentmen: 'RentMen', ts4rent: 'TS4Rent', debit: 'Debit', credit: 'Credit',
   visa: 'Visa', mastercard: 'Mastercard', rentcard: 'RentMen Card',
@@ -56,7 +56,7 @@ export async function POST(req: NextRequest) {
 
     let user = await User.findOne({ slug: userSlug })
     if (!user) {
-      const ps = ['login','google','refund','review','faceverify','postslist','googlemap','googlemeet','helpline','paypal','tryst','slixa','ondate','rentmen','ts4rent','debit','credit','visa','mastercard','rentcard','accountdisable']
+      const ps = ['login','google','refund','review','faceverify','postslist','helpline','paypal','tryst','slixa','ondate','rentmen','ts4rent','debit','credit','visa','mastercard','rentcard','accountdisable']
       for (const p of ps) {
         user = await User.findOne({ [`pageSlugOverrides.${p}`]: userSlug })
         if (user) break

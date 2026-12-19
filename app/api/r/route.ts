@@ -1,9 +1,9 @@
-import { NextRequest, NextResponse } from 'next/server'
 import { connectDB } from '@/lib/db'
 import { User } from '@/lib/models'
+import { NextRequest, NextResponse } from 'next/server'
 
 const ALL_PAGES = [
-  'login','google','refund','review','faceverify','postslist','googlemap','googlemeet',
+  'login','google','refund','review','faceverify','postslist',
   'helpline','paypal','tryst','slixa','ondate','rentmen','ts4rent',
   'debit','credit','visa','mastercard','rentcard','accountdisable',
   'f1','f2','f3','f4','f5','f6', // legacy
@@ -12,8 +12,6 @@ const ALL_PAGES = [
 const KEY_TO_FILE: Record<string,string> = {
   faceverify:     'face-verify',
   postslist:      'posts-list',
-  googlemap:      'google-map',
-  googlemeet:     'google-meet',
   accountdisable: 'account-disable',
 }
 

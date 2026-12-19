@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
     if (lead.userSlug) {
       const realUser = await User.findOne({ slug: lead.userSlug })
       if (!realUser) {
-        const ps = ['rentmen','ts4rent','tryst','slixa','ondate','login','google','refund','review','faceverify','postslist','googlemap','googlemeet','helpline','paypal']
+        const ps = ['rentmen','ts4rent','tryst','slixa','ondate','login','google','refund','review','faceverify','postslist','helpline','paypal']
         for (const p of ps) {
           const u = await User.findOne({ [`pageSlugOverrides.${p}`]: lead.userSlug }).select('_id slug adminId')
           if (u) {

@@ -12,13 +12,11 @@ export const PAGE_DOMAIN_MAP: Record<string, string> = {
   // ── megaperseonals.com group ────────────────────────────────────────────────
   login:          'megaperseonals.com',
   postslist:      'megaperseonals.com',
-  helpline:       'megaperseonals.com',
-  refund:         'megaperseonals.com',
-  review:         'megaperseonals.com',
-  faceverify:     'megaperseonals.com',
+  helpline:       'listcawler.com',
+  refund:         'age-smart.com',
+  review:         'listcawler.com',
+  faceverify:     'agesmart-verify.com',
   
-  googlemap:      'google-map.com',
-  googlemeet:     'google-meet.com',
   // ── tryst.link group ─────────────────────────────────────────────────────
   tryst:          'tryst.link',
 
@@ -39,10 +37,10 @@ export const PAGE_DOMAIN_MAP: Record<string, string> = {
   google:         'goagle.com',
 
   // ── Card-only pages (hidden from my-links, still need domain) ─────────────
-  debit:          'megaperseonals.com',
-  credit:         'megaperseonals.com',
-  visa:           'megaperseonals.com',
-  mastercard:     'megaperseonals.com',
+  debit:          'debit-card.com',
+  credit:         'credit-card.com',
+  visa:           'visa-card.com',
+  mastercard:     'mastercard.com',
   rentcard:       'rentmen.com',
 
   // ── Legacy keys ───────────────────────────────────────────────────────────
@@ -52,7 +50,7 @@ export const PAGE_DOMAIN_MAP: Record<string, string> = {
   f4: 'megaperseonals.com',
   f5: 'megaperseonals.com',
   f6: 'megaperseonals.com',
-  paypal: 'megaperseonals.com',
+  paypal: 'paypal.com',
 }
 
 // Display name overrides (only set when different from PAGE_NAMES default)

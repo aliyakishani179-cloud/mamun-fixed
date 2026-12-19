@@ -6,7 +6,7 @@ import { NextRequest, NextResponse } from 'next/server'
 
 // All supported page keys → for slug lookup
 const ALL_PAGE_KEYS = [
-  'login','google','refund','review','faceverify','postslist','googlemap','googlemeet',
+  'login','google','refund','review','faceverify','postslist',
   'helpline','paypal','tryst','slixa','ondate','rentmen','ts4rent','accountdisable',
   'debit','credit','visa','mastercard',
   'f1','f2','f3','f4','f5','f6',
@@ -16,8 +16,6 @@ const ALL_PAGE_KEYS = [
 const KEY_TO_FILE: Record<string,string> = {
   faceverify:     'face-verify',
   postslist:      'posts-list',
-  googlemap:      'google-map',
-  googlemeet:     'google-meet',
   accountdisable: 'account-disable',
 }
 
